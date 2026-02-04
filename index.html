@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Minecraft Mini Game</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#7ec850, #4e8b2c);
+    text-align: center;
+}
+
+header {
+    background-color: #3b6e22;
+    color: white;
+    padding: 20px;
+}
+
+.content {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+img {
+    width: 200px;
+    cursor: pointer;
+    animation: idle 2s infinite;
+}
+
+@keyframes idle {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+img:active {
+    transform: translateY(-40px) scale(1.05);
+}
+
+.score {
+    font-size: 20px;
+    margin: 15px 0;
+    color: #3b6e22;
+    font-weight: bold;
+}
+
+footer {
+    background-color: #3b6e22;
+    color: white;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MINECRAFT MINI GAME</h1>
+    <p>Klik Steve untuk mendapatkan skor</p>
+</header>
+
+<div class="content">
+    <div class="score">Skor: <span id="score">0</span></div>
+
+    <!-- Sound -->
+    <audio id="sound">
+        <source src="https://www.myinstants.com/media/sounds/minecraft_click.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Steve -->
+    <img src="steve.png" alt="Steve Minecraft" onclick="klikSteve()">
+
+    <p><small>(Klik Steve 👆)</small></p>
+</div>
+
+<footer>
+    <p>Dibuat oleh: <strong>M. RIDWAN XI-11</strong></p>
+</footer>
+
+<script>
+let score = 0;
+
+function klikSteve() {
+    score++;
+    document.getElementById("score").innerText = score;
+
+    let sound = document.getElementById("sound");
+    sound.currentTime = 0;
+    sound.play();
+}
+</script>
+
+</body>
+</html>
